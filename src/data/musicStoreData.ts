@@ -45,7 +45,6 @@ export interface CountryMetric {
   revenue: number;
   avgOrder: number;
   topGenre: string;
-  // Normalized 0-100 coordinates on our custom spatial dot-map
   mapX: number;
   mapY: number;
   topCity: string;

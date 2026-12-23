@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Database, GitBranch, KeyRound, Layers, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, Database, GitBranch, KeyRound, Layers, ShieldCheck } from 'lucide-react';
 import {
   SCHEMA_EDGES,
   SCHEMA_TABLES,
@@ -30,9 +30,13 @@ const SILO_META: Record<SiloId | 'all', { label: string; color: string; desc: st
   },
 };
 
-export function SchemaTopologyView() {
+interface SchemaTopologyViewProps {
+  onOpenCustomSql?: (sql: string) => void;
+}
+
+export function SchemaTopologyView({ onOpenCustomSql }: SchemaTopologyViewProps) {
   const [activeSilo, setActiveSilo] = useState<SiloId | 'all'>('all');
-  const [selectedTable, setSelectedTable] = useState<SchemaTable>(SCHEMA_TABLES[2]); // invoice_line default
+  const [selectedTable, setSelectedTable] = useState<SchemaTable>(SCHEMA_TABLES[2]);
 
   const connectedIds = useMemo(() => {
     const set = new Set<string>([selectedTable.id]);
@@ -324,8 +328,25 @@ export function SchemaTopologyView() {
             </div>
           </div>
 
-          <div className="rounded-lg bg-[#070709] p-3 font-mono-code text-[11px] text-[#8E8B84] hairline-all">
-            <span className="text-[#E5A93C]">Silo:</span> {selectedTable.siloLabel}
+          <div className="space-y-3">
+            <div className="rounded-lg bg-[#070709] p-3 font-mono-code text-[11px] text-[#8E8B84] hairline-all">
+              <span className="text-[#E5A93C]">Silo:</span> {selectedTable.siloLabel}
+            </div>
+            {onOpenCustomSql && (
+              <button
+                onClick={() => {
+                  const fkCol = selectedTable.columns.find((c) => c.ref);
+                  const joinSql = fkCol
+                    ? `SELECT t1.*, t2.*\nFROM ${selectedTable.name} t1\nJOIN ${fkCol.ref} t2 ON t1.${fkCol.name} = t2.${fkCol.name}\nLIMIT 10;`
+                    : `SELECT *\nFROM ${selectedTable.name}\nLIMIT 10;`;
+                  onOpenCustomSql(joinSql);
+                }}
+                className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#E5A93C] px-4 py-2 font-mono-code text-xs font-semibold text-[#070709] transition hover:bg-[#f0b94f]"
+              >
+                <span>Generate JOIN &amp; Run in SQL Studio</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </button>
+            )}
           </div>
         </div>
       </div>

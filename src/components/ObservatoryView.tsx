@@ -77,7 +77,7 @@ export function ObservatoryView({ onOpenSqlLab }: ObservatoryViewProps) {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <span className="font-mono-code text-[11px] uppercase tracking-[0.22em] text-[#E5A93C]">
-                01 / Market Penetration
+                01 · Market Penetration
               </span>
               <h2 className="mt-1 font-editorial text-3xl text-[#F3EFEA]">
                 Geographic Revenue Telemetry
@@ -123,7 +123,34 @@ export function ObservatoryView({ onOpenSqlLab }: ObservatoryViewProps) {
                 </defs>
                 <rect width="100" height="85" fill="url(#dotGrid)" />
 
-                {/* Connection arcs from Prague/USA hub to markets */}
+                {/* Subtle World Continent Silhouettes */}
+                <g fill="rgba(243,239,234,0.045)" stroke="rgba(243,239,234,0.12)" strokeWidth="0.25">
+                  {/* North America */}
+                  <path d="M 8 16 L 26 14 L 34 22 L 29 34 L 24 44 L 18 44 L 13 33 L 9 23 Z" />
+                  {/* South America */}
+                  <path d="M 25 49 L 35 51 L 40 61 L 34 77 L 28 79 L 24 63 Z" />
+                  {/* Europe */}
+                  <path d="M 42 20 L 56 18 L 60 28 L 55 37 L 43 39 L 41 29 Z" />
+                  {/* Africa */}
+                  <path d="M 43 42 L 58 42 L 62 54 L 55 72 L 47 70 L 42 53 Z" />
+                  {/* Asia */}
+                  <path d="M 59 17 L 86 19 L 91 34 L 82 49 L 70 53 L 61 42 Z" />
+                  {/* Australia */}
+                  <path d="M 76 63 L 88 64 L 90 76 L 78 77 Z" />
+                </g>
+
+                {/* Connection arcs from USA hub to selected market */}
+                {selectedCountry.code !== 'US' && (
+                  <path
+                    d={`M 22 40 Q ${(22 + selectedCountry.mapX) / 2} ${Math.min(40, selectedCountry.mapY) - 12} ${selectedCountry.mapX} ${selectedCountry.mapY}`}
+                    fill="none"
+                    stroke="rgba(229, 169, 60, 0.45)"
+                    strokeWidth="0.4"
+                    strokeDasharray="1.5 1.2"
+                  />
+                )}
+
+                {/* Market Nodes */}
                 {COUNTRY_REVENUE.map((c) => {
                   const isActive = c.code === selectedCountry.code;
                   return (
@@ -221,7 +248,7 @@ export function ObservatoryView({ onOpenSqlLab }: ObservatoryViewProps) {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <span className="font-mono-code text-[11px] uppercase tracking-[0.22em] text-[#E5A93C]">
-                02 / Demand Profiling
+                02 · Demand Profiling
               </span>
               <h2 className="mt-1 font-editorial text-3xl text-[#F3EFEA]">
                 Vinyl Genre Spectrum

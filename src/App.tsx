@@ -25,9 +25,17 @@ const TABS: Array<{ id: TabId; label: string; icon: typeof Activity }> = [
 export function App() {
   const [activeTab, setActiveTab] = useState<TabId>('observatory');
   const [sqlPresetId, setSqlPresetId] = useState<string | undefined>(undefined);
+  const [customSql, setCustomSql] = useState<string | undefined>(undefined);
 
   const handleOpenSqlLab = (presetId?: string) => {
+    setCustomSql(undefined);
     setSqlPresetId(presetId);
+    setActiveTab('sql');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleOpenCustomSql = (sql: string) => {
+    setCustomSql(sql);
     setActiveTab('sql');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -133,8 +141,15 @@ export function App() {
         {activeTab === 'observatory' && (
           <ObservatoryView onOpenSqlLab={handleOpenSqlLab} />
         )}
-        {activeTab === 'schema' && <SchemaTopologyView />}
-        {activeTab === 'sql' && <SqlLabView initialPresetId={sqlPresetId} />}
+        {activeTab === 'schema' && (
+          <SchemaTopologyView onOpenCustomSql={handleOpenCustomSql} />
+        )}
+        {activeTab === 'sql' && (
+          <SqlLabView
+            initialPresetId={sqlPresetId}
+            initialCustomSql={customSql}
+          />
+        )}
         {activeTab === 'insights' && <InsightsView />}
       </main>
 
